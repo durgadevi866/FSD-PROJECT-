@@ -9,7 +9,7 @@ export default function App() {
   const [orderMessage, setOrderMessage] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/cakes')
+    fetch('https://crumb-and-co-api-n00z.onrender.com/api/cakes')
       .then((res) => res.json())
       .then((data) => setCakes(data))
       .catch((err) => console.error('Failed to fetch bakery items:', err));
@@ -36,7 +36,7 @@ export default function App() {
   const handleCheckout = async () => {
     if (cart.length === 0) return;
     try {
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('https://crumb-and-co-api-n00z.onrender.com/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: cart, cakeMessage, total: totalPrice })
